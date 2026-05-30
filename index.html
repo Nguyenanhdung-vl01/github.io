@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Physics Lab 7.2 | Nền tảng Vật lý lượng tử</title>
+    <link rel="stylesheet" href="index.css" />
+    <!-- Font Awesome cho icon đẹp hơn -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Canvas nền Particle -->
+    <canvas id="bg3dCanvas"></canvas>
+
+    <!-- Loader -->
+    <div id="loader">
+      <div class="loader-spinner"></div>
+      <div class="loader-text">Khởi tạo môi trường lượng tử...</div>
+      <div class="loader-progress"><div class="loader-progress-bar"></div></div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass-header">
+      <div class="container">
+        <nav>
+          <a href="index.html" class="logo">
+            <i
+              class="fa-solid fa-atom logo-icon fa-spin-pulse"
+              style="--fa-animation-duration: 3s"
+            ></i>
+            Physics Lab
+            <span class="version">7.2 <span class="beta">Quantum</span></span>
+          </a>
+          <ul class="nav-links">
+            <li><a href="./index.html" class="active">Trang chủ</a></li>
+            <li><a href="./Kienthuc.html">Kiến thức</a></li>
+            <li><a href="./Baitap.html">Bài tập</a></li>
+            <li><a href="./Mophong.html">Mô phỏng</a></li>
+          </ul>
+          <div class="user-widget glass-effect">
+            <div class="avatar avatar-glow">
+              <i class="fa-solid fa-user-astronaut"></i>
+            </div>
+            <span id="userName" class="user-name">Học viên</span>
+            <div class="streak-badge">
+              <i class="fa-solid fa-fire"></i>
+              <span id="streakBadge">0</span> ngày
+            </div>
+            <button
+              id="themeToggle"
+              class="theme-toggle"
+              data-tooltip="Chuyển chế độ sáng/tối"
+            >
+              🌙
+            </button>
+            <button id="menuToggle" class="menu-toggle">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content fade-in-up">
+            <div class="hero-badge glass-effect">
+              <i class="fa-solid fa-bolt"></i> Công nghệ học tập lượng tử
+            </div>
+            <h1 class="glitch-text" data-text="Vật Lý Tương Tác">
+              Vật Lý <span class="gradient-text-animated">Tương Tác</span
+              ><br />Không Giới Hạn
+            </h1>
+            <p class="hero-description">
+              Physics Lab 7.2 – Nơi trí tuệ nhân tạo gặp gỡ mô phỏng lượng tử,
+              cá nhân hóa lộ trình học tập. Hơn 50.000 học viên đang chinh phục
+              Vật lý mỗi ngày.
+            </p>
+            <div class="btn-group">
+              <a href="./Kienthuc.html" class="btn btn-primary ripple-btn">
+                <i class="fa-solid fa-rocket"></i> Khám phá ngay
+              </a>
+              <a href="./Mophong.html" class="btn btn-outline ripple-btn">
+                <i class="fa-solid fa-flask"></i> Phòng thí nghiệm ảo
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <div class="stat-number-sm counter" data-target="50000">0+</div>
+                <p>Học viên</p>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number-sm counter" data-target="120">0+</div>
+                <p>Bài học</p>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number-sm counter" data-target="98">0%</div>
+                <p>Hài lòng</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual 3D Sphere -->
+          <div class="hero-visual fade-in-up delay-200">
+            <div class="quantum-sphere tilt-card">
+              <div class="orbit orbit-1"></div>
+              <div class="orbit orbit-2"></div>
+              <div class="orbit orbit-3"></div>
+              <div class="core glow-core"></div>
+              <div class="particle p1"></div>
+              <div class="particle p2"></div>
+              <div class="particle p3"></div>
+              <div class="particle p4"></div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="scroll-indicator"
+          onclick="
+            document
+              .querySelector('.dashboard')
+              .scrollIntoView({ behavior: 'smooth' })
+          "
+        >
+          <span>Cuộn xuống</span>
+          <div class="mouse">
+            <div class="wheel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Section -->
+      <section class="dashboard">
+        <div class="container">
+          <div class="section-header fade-in-up">
+            <h2>
+              🚀 Bảng điều khiển <span class="gradient-text">lượng tử</span>
+            </h2>
+            <p>
+              Phân tích hiệu suất học tập, theo dõi thành tích và nhận huy hiệu
+            </p>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Progress Card -->
+            <div
+              class="dashboard-card glass-effect tilt-card fade-in-up delay-100"
+            >
+              <div class="card-header">
+                <i class="fa-solid fa-trophy card-icon text-accent"></i>
+                <h3>Tiến trình tổng thể</h3>
+              </div>
+              <div class="stats-ring">
+                <svg class="ring-chart" viewBox="0 0 120 120">
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="54"
+                    stroke="rgba(255,255,255,0.1)"
+                    stroke-width="8"
+                    fill="none"
+                  />
+                  <circle
+                    id="progressRing"
+                    cx="60"
+                    cy="60"
+                    r="54"
+                    stroke="url(#grad1)"
+                    stroke-width="8"
+                    fill="none"
+                    stroke-dasharray="339.292"
+                    stroke-dashoffset="339.292"
+                    stroke-linecap="round"
+                    transform="rotate(-90 60 60)"
+                  />
+                  <defs>
+                    <linearGradient
+                      id="grad1"
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="0%"
+                    >
+                      <stop
+                        offset="0%"
+                        style="stop-color: #6366f1; stop-opacity: 1"
+                      />
+                      <stop
+                        offset="100%"
+                        style="stop-color: #14b8a6; stop-opacity: 1"
+                      />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="ring-label">
+                  <span id="progressPercent">0</span>%
+                </div>
+              </div>
+              <div class="stats-detail">
+                <div class="stat-row">
+                  <span>Tổng XP</span>
+                  <strong id="totalXP">0</strong>
+                </div>
+                <div class="stat-row">
+                  <span>Bài tập hoàn thành</span>
+                  <strong id="completedQuizzes">0</strong>
+                </div>
+                <div class="stat-row">
+                  <span>Điểm trung bình</span>
+                  <strong id="avgScore">0%</strong>
+                </div>
+                <div class="stat-row">
+                  <span>Streak hiện tại</span>
+                  <strong id="streakCount">0 ngày</strong>
+                </div>
+              </div>
+              <button id="resetProgressBtn" class="btn-reset ripple-btn">
+                <i class="fa-solid fa-rotate-right"></i> Đặt lại tiến trình
+              </button>
+            </div>
+
+            <!-- AI Roadmap Card -->
+            <div
+              class="dashboard-card glass-effect tilt-card fade-in-up delay-200"
+            >
+              <div class="card-header">
+                <i
+                  class="fa-solid fa-map-location-dot card-icon text-primary"
+                ></i>
+                <h3>Lộ trình AI đề xuất</h3>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <h4>Động học</h4>
+                    <p>Hoàn thành bài tập cơ bản</p>
+                    <span id="status1" class="timeline-status"
+                      >Chưa bắt đầu</span
+                    >
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <h4>Động lực học</h4>
+                    <p>Nắm vững 3 định luật Newton</p>
+                    <span id="status2" class="timeline-status"
+                      >Chưa bắt đầu</span
+                    >
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <h4>Năng lượng & Công</h4>
+                    <p>Định luật bảo toàn cơ năng</p>
+                    <span id="status3" class="timeline-status"
+                      >Chưa bắt đầu</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges Section -->
+          <div class="badges-section glass-effect fade-in-up delay-300">
+            <h3>
+              <i class="fa-solid fa-medal text-accent"></i> Thành tích đã đạt
+              <span id="badgesCount">(0/0)</span>
+            </h3>
+            <div id="badgesContainer" class="badges-grid">
+              <!-- Badges will be rendered here by JS -->
+            </div>
+          </div>
+
+          <!-- AI Assistant -->
+          <div class="ai-assistant fade-in-up delay-400">
+            <div class="ai-card glass-deep tilt-card">
+              <div class="ai-avatar">
+                <i class="fa-solid fa-robot"></i>
+                <div class="pulse-ring"></div>
+              </div>
+              <div class="ai-text">
+                <h3>
+                  🧠 AI Physics Mentor
+                  <span class="ai-badge">Đang hoạt động</span>
+                </h3>
+                <div id="aiMessage" class="ai-message">
+                  Xin chào! Tôi là trợ lý AI chuyên về Vật lý. Bạn muốn hỏi gì
+                  về bài học hôm nay?
+                </div>
+                <div
+                  id="typingIndicator"
+                  class="typing-indicator"
+                  style="display: none"
+                >
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="ai-input-wrapper">
+                <div class="ai-input-group">
+                  <input
+                    type="text"
+                    id="aiInput"
+                    placeholder="Hỏi về Định luật Newton, Động năng..."
+                  />
+                  <button id="aiSendBtn" class="ripple-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                  </button>
+                </div>
+                <div class="ai-suggestions">
+                  <button
+                    class="suggest-btn ripple-btn"
+                    data-question="Định luật 2 Newton là gì?"
+                  >
+                    Định luật 2 Newton
+                  </button>
+                  <button
+                    class="suggest-btn ripple-btn"
+                    data-question="Công thức động năng?"
+                  >
+                    Động năng
+                  </button>
+                  <button
+                    class="suggest-btn ripple-btn"
+                    data-question="Dao động điều hòa là gì?"
+                  >
+                    Dao động
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features">
+        <div class="container">
+          <div class="section-header fade-in-up">
+            <h2>⚡ Công nghệ <span class="gradient-text">đột phá</span></h2>
+            <p>Trải nghiệm học tập chưa từng có với các tính năng tiên phong</p>
+          </div>
+          <div class="features-grid">
+            <div
+              class="feature-card glass-effect tilt-card fade-in-up delay-100"
+            >
+              <div class="feature-hover-effect"></div>
+              <div class="feature-icon">
+                <i class="fa-solid fa-brain text-primary"></i>
+              </div>
+              <h3>AI Physics Tutor</h3>
+              <p>
+                Trợ lý thông minh trả lời mọi thắc mắc, phân tích lỗi sai, gợi ý
+                bài tập phù hợp với năng lực.
+              </p>
+            </div>
+            <div
+              class="feature-card glass-effect tilt-card fade-in-up delay-200"
+            >
+              <div class="feature-hover-effect"></div>
+              <div class="feature-icon">
+                <i class="fa-solid fa-vr-cardboard text-secondary"></i>
+              </div>
+              <h3>Mô phỏng lượng tử</h3>
+              <p>
+                Thí nghiệm ảo 3D với điều khiển thông số thời gian thực, quan
+                sát hiện tượng vật lý chân thực.
+              </p>
+            </div>
+            <div
+              class="feature-card glass-effect tilt-card fade-in-up delay-300"
+            >
+              <div class="feature-hover-effect"></div>
+              <div class="feature-icon">
+                <i class="fa-solid fa-chart-line text-accent"></i>
+              </div>
+              <h3>Learning Path AI</h3>
+              <p>
+                Lộ trình học tập được cá nhân hóa tối ưu bằng thuật toán học
+                máy, theo sát tiến độ từng ngày.
+              </p>
+            </div>
+            <div
+              class="feature-card glass-effect tilt-card fade-in-up delay-400"
+            >
+              <div class="feature-hover-effect"></div>
+              <div class="feature-icon">
+                <i class="fa-solid fa-gamepad text-danger"></i>
+              </div>
+              <h3>Gamification 3.0</h3>
+              <p>
+                Xếp hạng toàn cầu, huy hiệu động, thử thách hàng tuần, kích
+                thích niềm đam mê học tập.
+              </p>
+            </div>
+            <div
+              class="feature-card glass-effect tilt-card fade-in-up delay-500"
+            >
+              <div class="feature-hover-effect"></div>
+              <div class="feature-icon">
+                <i class="fa-solid fa-glasses text-info"></i>
+              </div>
+              <h3>Thực tế ảo tăng cường</h3>
+              <p>
+                Trải nghiệm thí nghiệm trong không gian 3D bằng công nghệ WebXR,
+                hỗ trợ kính VR.
+              </p>
+            </div>
+            <div
+              class="feature-card glass-effect tilt-card fade-in-up delay-600"
+            >
+              <div class="feature-hover-effect"></div>
+              <div class="feature-icon">
+                <i class="fa-solid fa-database text-success"></i>
+              </div>
+              <h3>Phân tích dữ liệu</h3>
+              <p>
+                Báo cáo chi tiết về điểm mạnh, điểm yếu, gợi ý cải thiện dựa
+                trên dữ liệu hàng nghìn bài làm.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Global Stats -->
+      <section class="global-stats">
+        <div class="container">
+          <div class="stats-wrapper">
+            <div class="stat-block fade-in-up">
+              <div class="stat-number counter" data-target="50000">0</div>
+              <p>Học viên đã tham gia</p>
+            </div>
+            <div class="stat-block fade-in-up delay-100">
+              <div class="stat-number counter" data-target="120">0</div>
+              <p>Bài học tương tác</p>
+            </div>
+            <div class="stat-block fade-in-up delay-200">
+              <div class="stat-number counter" data-target="11">0</div>
+              <p>Mô phỏng 3D</p>
+            </div>
+            <div class="stat-block fade-in-up delay-300">
+              <div class="stat-number counter" data-target="98">0</div>
+              <p>Tỉ lệ hài lòng (%)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="container">
+        <div class="quantum-cta glass-deep fade-in-up">
+          <div class="cta-glow"></div>
+          <div class="cta-content">
+            <h2>Bước vào thế giới lượng tử</h2>
+            <p>
+              Tham gia cộng đồng hơn 50.000 học viên đang chinh phục Vật lý mỗi
+              ngày
+            </p>
+            <div class="btn-group" style="justify-content: center">
+              <a href="baitap.html" class="btn btn-primary ripple-btn"
+                >Bắt đầu ngay</a
+              >
+              <a href="kienthuc.html" class="btn btn-outline ripple-btn"
+                >Khám phá kiến thức</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo">⚛️ Physics Lab 7.2</div>
+            <p>Nền tảng học Vật lý tương tác với AI và mô phỏng lượng tử</p>
+          </div>
+          <div class="footer-links">
+            <a href="#">Về chúng tôi</a>
+            <a href="#">Liên hệ</a>
+            <a href="#">Chính sách bảo mật</a>
+            <a href="#">Điều khoản sử dụng</a>
+          </div>
+          <div class="footer-social">
+            <a href="#" class="social-icon"
+              ><i class="fa-brands fa-facebook-f"></i
+            ></a>
+            <a href="#" class="social-icon"
+              ><i class="fa-brands fa-twitter"></i
+            ></a>
+            <a href="#" class="social-icon"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+            <a href="#" class="social-icon"
+              ><i class="fa-brands fa-github"></i
+            ></a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Physics Lab 7.2 – Kiến tạo tương lai bằng khoa học</p>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      id="backToTop"
+      class="back-to-top ripple-btn"
+      data-tooltip="Lên đầu trang"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="utils.js"></script>
+    <script src="badges.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

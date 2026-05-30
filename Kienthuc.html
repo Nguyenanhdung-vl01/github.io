@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiến thức Vật lý | Physics Lab 7.2 – Kho tàng tri thức</title>
+    <link rel="stylesheet" href="Kienthuc.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Canvas nền Particle -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Loader -->
+    <div id="loader">
+      <div class="loader-spinner"></div>
+      <div class="loader-text">Đang tải kiến thức...</div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass-header">
+      <div class="container">
+        <nav>
+          <a href="index.html" class="logo">
+            <i
+              class="fa-solid fa-atom logo-icon fa-spin-pulse"
+              style="--fa-animation-duration: 3s"
+            ></i>
+            Physics Lab
+            <span class="version">7.2 <span class="beta">Quantum</span></span>
+          </a>
+          <ul class="nav-links">
+            <li><a href="./index.html">Trang chủ</a></li>
+            <li><a href="./Kienthuc.html" class="active">Kiến thức</a></li>
+            <li><a href="./Baitap.html">Bài tập</a></li>
+            <li><a href="./Mophong.html">Mô phỏng</a></li>
+          </ul>
+          <div class="user-widget glass-effect">
+            <div class="avatar avatar-glow">
+              <i class="fa-solid fa-user-astronaut"></i>
+            </div>
+            <span id="userName" class="user-name">Học viên</span>
+            <div class="streak-badge">
+              <i class="fa-solid fa-fire"></i>
+              <span id="streakBadge">0</span> ngày
+            </div>
+            <button
+              id="themeToggle"
+              class="theme-toggle"
+              data-tooltip="Chuyển chế độ sáng/tối"
+            >
+              🌙
+            </button>
+            <button id="menuToggle" class="menu-toggle">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-knowledge">
+        <div class="container">
+          <div class="hero-badge glass-effect fade-in-up">
+            <i class="fa-solid fa-book-open"></i> Thư viện thông minh
+          </div>
+          <h1
+            class="glitch-text fade-in-up delay-100"
+            data-text="Kho tàng Kiến thức"
+          >
+            Kho tàng <span class="gradient-text-animated">Kiến thức</span> Vật
+            lý
+          </h1>
+          <p class="fade-in-up delay-200">
+            Công thức, lý thuyết và ví dụ minh họa – Từ lớp 10 đến HSG (Kết nối
+            tri thức). Khám phá vũ trụ qua từng con chữ.
+          </p>
+
+          <!-- Search Bar -->
+          <div class="search-wrapper fade-in-up delay-300">
+            <div class="search-bar glass-deep">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Tìm kiếm bài học, công thức, định luật..."
+              />
+              <div class="search-glow"></div>
+            </div>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="filter-tabs fade-in-up delay-400">
+            <button class="filter-btn active ripple-btn" data-grade="all">
+              <i class="fa-solid fa-layer-group"></i> Tất cả
+            </button>
+            <button class="filter-btn ripple-btn" data-grade="10">
+              <i class="fa-solid fa-book"></i> Lớp 10
+            </button>
+            <button class="filter-btn ripple-btn" data-grade="11">
+              <i class="fa-solid fa-book"></i> Lớp 11
+            </button>
+            <button class="filter-btn ripple-btn" data-grade="12">
+              <i class="fa-solid fa-book"></i> Lớp 12
+            </button>
+            <button class="filter-btn ripple-btn" data-grade="hsg">
+              <i class="fa-solid fa-trophy"></i> HSG & Nâng cao
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Knowledge Grid -->
+      <section class="knowledge-section">
+        <div class="container">
+          <div id="knowledgeGrid" class="knowledge-grid">
+            <!-- Cards will be rendered here by JS -->
+          </div>
+
+          <!-- No Results -->
+          <div id="noResults" class="no-results" style="display: none">
+            <i
+              class="fa-solid fa-ghost fa-3x"
+              style="color: var(--text-muted); margin-bottom: 1rem"
+            ></i>
+            <h3>Không tìm thấy kết quả</h3>
+            <p>Hãy thử từ khóa khác hoặc chọn bộ lọc khác nhé!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <div class="logo">⚛️ Physics Lab 7.2</div>
+            <p>
+              &copy; 2026 Physics Lab 7.2 – Kiến tạo tương lai bằng khoa học
+            </p>
+          </div>
+          <div class="footer-links">
+            <a href="#">Giới thiệu</a>
+            <a href="#">Liên hệ</a>
+            <a href="#">Chính sách</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button
+      id="backToTop"
+      class="back-to-top ripple-btn"
+      data-tooltip="Lên đầu trang"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Modal Chi Tiết Bài Học -->
+    <div id="modal" class="modal">
+      <div class="modal-content glass-deep tilt-card">
+        <span class="close-modal">&times;</span>
+        <div id="modalBody">
+          <!-- Content injected by JS -->
+        </div>
+        <button id="markReadBtn" class="mark-read-btn ripple-btn">
+          <i class="fa-solid fa-check-circle"></i> Đánh dấu đã đọc
+        </button>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="utils.js"></script>
+    <script src="badges.js"></script>
+    <script src="Kienthuc.js"></script>
+  </body>
+</html>

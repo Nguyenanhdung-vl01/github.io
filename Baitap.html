@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài tập | Physics Lab 7.2 – Thử thách thông minh & Thi đấu</title>
+    <link rel="stylesheet" href="Baitap.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Canvas nền Particle -->
+    <canvas id="particleCanvas"></canvas>
+    <!-- Canvas Confetti cho hiệu ứng chiến thắng -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Loader -->
+    <div id="loader">
+      <div class="loader-spinner"></div>
+      <div class="loader-text">Tạo phòng thi ảo...</div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass-header">
+      <div class="container">
+        <nav>
+          <a href="./index.html" class="logo">
+            <i
+              class="fa-solid fa-atom logo-icon fa-spin-pulse"
+              style="--fa-animation-duration: 3s"
+            ></i>
+            Physics Lab
+            <span class="version">7.2 <span class="beta">Quantum</span></span>
+          </a>
+          <ul class="nav-links">
+            <li><a href="./index.html">Trang chủ</a></li>
+            <li><a href="./Kienthuc.html">Kiến thức</a></li>
+            <li><a href="./Baitap.html" class="active">Bài tập</a></li>
+            <li><a href="./Mophong.html">Mô phỏng</a></li>
+          </ul>
+          <div class="user-widget glass-effect">
+            <div class="avatar avatar-glow">
+              <i class="fa-solid fa-user-astronaut"></i>
+            </div>
+            <span id="userName" class="user-name">Học viên</span>
+            <div class="streak-badge">
+              <i class="fa-solid fa-fire"></i>
+              <span id="streakBadge">0</span> ngày
+            </div>
+            <button
+              id="themeToggle"
+              class="theme-toggle"
+              data-tooltip="Chuyển chế độ sáng/tối"
+            >
+              🌙
+            </button>
+            <button id="menuToggle" class="menu-toggle">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-baitap">
+        <div class="container">
+          <div class="hero-badge glass-effect fade-in-up">
+            <i class="fa-solid fa-trophy"></i> Thử thách trí tuệ
+          </div>
+          <h1
+            class="glitch-text fade-in-up delay-100"
+            data-text="Luyện tập thông minh"
+          >
+            📝 Luyện tập <span class="gradient-text-animated">thông minh</span>
+          </h1>
+          <p class="fade-in-up delay-200">
+            Chọn chủ đề, thi đấu với đồng hồ, nhận giải thích chi tiết và leo
+            bảng xếp hạng.
+          </p>
+
+          <!-- Quick Stats -->
+          <div class="quick-stats fade-in-up delay-300">
+            <div class="stat-card-mini glass-effect">
+              <i class="fa-solid fa-bolt text-accent"></i>
+              <span>Tổng XP: <strong id="headerXP">0</strong></span>
+            </div>
+            <div class="stat-card-mini glass-effect">
+              <i class="fa-solid fa-check-circle text-success"></i>
+              <span>Bài đã làm: <strong id="headerDone">0</strong></span>
+            </div>
+            <div class="stat-card-mini glass-effect">
+              <i class="fa-solid fa-chart-line text-primary"></i>
+              <span>Điểm TB: <strong id="headerAvg">0%</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Topic Selector -->
+      <section class="topic-section container fade-in-up delay-400">
+        <div id="topicSelector" class="topic-selector">
+          <!-- Buttons will be rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Quiz Panel -->
+      <section class="quiz-section container">
+        <div
+          id="quizPanel"
+          class="quiz-panel glass-deep tilt-card"
+          style="display: none"
+        >
+          <div class="quiz-header">
+            <div class="quiz-title-wrapper">
+              <h2 id="quizTitle" class="quiz-title">Động học</h2>
+              <div class="quiz-meta">
+                <span id="topicBadge" class="topic-badge">Lớp 10</span>
+                <span class="quiz-count"
+                  ><i class="fa-regular fa-clock"></i>
+                  <span id="totalQuestions">0</span> câu</span
+                >
+              </div>
+            </div>
+            <div class="timer-wrapper">
+              <div id="timeDisplay" class="timer-display">15:00</div>
+            </div>
+          </div>
+
+          <!-- Question Navigation Dots/Numbers -->
+          <div id="questionNav" class="question-nav">
+            <!-- Nav buttons rendered by JS -->
+          </div>
+
+          <!-- Current Question Area -->
+          <div id="currentQuestion" class="current-question-area">
+            <!-- Question content rendered by JS -->
+          </div>
+
+          <!-- Controls -->
+          <div class="quiz-controls">
+            <button id="prevBtn" class="btn btn-secondary ripple-btn">
+              <i class="fa-solid fa-arrow-left"></i> Câu trước
+            </button>
+            <button id="nextBtn" class="btn btn-secondary ripple-btn">
+              Câu tiếp <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button
+              id="submitQuizBtn"
+              class="btn btn-primary ripple-btn glow-on-hover"
+            >
+              <i class="fa-solid fa-paper-plane"></i> Nộp bài & Chấm điểm
+            </button>
+          </div>
+        </div>
+
+        <!-- Result Area -->
+        <div
+          id="resultArea"
+          class="result-area glass-deep"
+          style="display: none"
+        >
+          <!-- Results rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Leaderboard & Badges Grid -->
+      <section class="social-section container">
+        <div class="social-grid">
+          <!-- Leaderboard -->
+          <div class="leaderboard-panel glass-effect fade-in-up delay-500">
+            <div class="leaderboard-header">
+              <h3>
+                <i class="fa-solid fa-ranking-star text-accent"></i> Bảng xếp
+                hạng hôm nay
+              </h3>
+              <button
+                id="refreshLeaderboard"
+                class="refresh-leaderboard ripple-btn"
+                data-tooltip="Làm mới"
+              >
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+            </div>
+            <div id="leaderboardList" class="leaderboard-list">
+              <!-- List rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Badges -->
+          <div class="badges-panel glass-effect fade-in-up delay-600">
+            <div class="badges-header">
+              <h3>
+                <i class="fa-solid fa-medal text-primary"></i> Thành tích đã đạt
+              </h3>
+              <span id="badgesCount" class="badge-counter">(0)</span>
+            </div>
+            <div id="badgesContainer" class="badges-grid-small">
+              <!-- Badges rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>
+          &copy; 2026 Physics Lab 7.2 – Bài tập AI & Thi đấu trực tuyến (bám sát
+          SGK Kết nối tri thức)
+        </p>
+      </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button
+      id="backToTop"
+      class="back-to-top ripple-btn"
+      data-tooltip="Lên đầu trang"
+    >
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Instruction Modal -->
+    <div id="instructionModal" class="modal">
+      <div class="modal-content glass-deep tilt-card">
+        <span class="close-modal">&times;</span>
+        <h2>
+          <i class="fa-solid fa-lightbulb text-accent"></i> Hướng dẫn làm bài
+        </h2>
+        <div class="instruction-list">
+          <p>
+            <i class="fa-solid fa-check text-success"></i> Chọn chủ đề ở thanh
+            phía trên.
+          </p>
+          <p>
+            <i class="fa-solid fa-check text-success"></i> Trả lời từng câu bằng
+            cách click vào đáp án.
+          </p>
+          <p>
+            <i class="fa-solid fa-check text-success"></i> Dùng các nút "Câu
+            trước / Câu tiếp" hoặc số thứ tự để di chuyển.
+          </p>
+          <p>
+            <i class="fa-solid fa-check text-success"></i> Khi hoàn thành, nhấn
+            "Nộp bài". Kết quả sẽ hiện ra kèm giải thích.
+          </p>
+          <p>
+            <i class="fa-solid fa-check text-success"></i> Điểm XP và bảng xếp
+            hạng được cập nhật ngay lập tức.
+          </p>
+        </div>
+        <button
+          id="closeInstructionBtn"
+          class="btn btn-primary ripple-btn"
+          style="margin-top: 1.5rem; width: 100%"
+        >
+          Đã hiểu
+        </button>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="utils.js"></script>
+    <script src="badges.js"></script>
+    <script src="leaderboard-helper.js"></script>
+    <script src="Baitap.js"></script>
+  </body>
+</html>
